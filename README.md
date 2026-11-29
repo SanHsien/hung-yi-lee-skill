@@ -372,3 +372,7 @@ MIT
 *「你不需要先學會所有的數學，你只需要先知道這個東西在幹嘛。」*
 
 </div>
+
+---
+
+[![Support me on Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/SanHsien)
