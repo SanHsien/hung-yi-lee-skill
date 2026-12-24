@@ -119,3 +119,17 @@
 - **:595 壓力語言＋單一金範例**：「CRITICAL…you MUST review the examples」會讓模型照唯一金範例的長度與結構寫。保留讀範例這個動作，改為正常語氣並註明範例只是示意。
 
 **重審條件**：上游改動這兩段時以上游為準，丟掉本修正；適合回貢上游，但需維護者在當次對話同意。
+
+## 2026-12-25：同步上游 `df5665d..38261a8`（3 筆）
+
+**決定**：全部採用，6 個衝突檔逐一處理，`reviewed_through` 推進到 `38261a80b51450703db3c316ca9ec5925cb7a5a3`。
+
+| 檔案 | 處理 |
+| --- | --- |
+| `SKILL.md` | 採上游版。上游把 757 行精簡成 112 行的入口，細節移到 `references/`。本 fork 2026-11-22 的兩處修正隨之失效，依當時寫的條件丟掉 |
+| `AGENTS.md` | 保留 fork 版，加入 `COURSE_TERMS` 與產品測試說明 |
+| `scripts/hungyi_kb.py`、`hungyi_graph.py` | 兩邊合併：先用上游的 `COURSE_TERMS` 比對課程詞組，剩下的字詞照 fork 的停用詞與擴充規則處理；保留 fork 的 UTF-8 讀寫與錯誤訊息 |
+| `README.md`、`README.en.md` | 採上游內容，保留 fork 維護連結與 Windows 安裝段 |
+| 逐字稿、wiki、圖譜 | 照上游。語料由 27 份增加到 45 份逐字稿 |
+
+**驗證**：上游新增的 4 項離線測試與 fork 91 項維護測試在裝有 networkx 的環境全過；`search` 與 `graph query` 實際執行，中文整句能對到「Harness Engineering」。

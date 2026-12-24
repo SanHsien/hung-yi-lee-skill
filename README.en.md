@@ -17,14 +17,18 @@
 
 <br>
 
-**Install a teacher's thinking process into the system. Not a quote collection — a runnable pedagogical OS.**
+**Connected AI teaching, built from lecture evidence and recorded interview calibration.**
+
+Current usage and maintenance guidance targets **GPT-6.3 Astra** (`gpt-6.3-astra`).
+
+The skill instructions, main documentation, and default answers use **Traditional Chinese**. Technical terms, model IDs, and code retain their original forms; explicitly request another language when needed.
 
 <br>
 
-Built from 478 YouTube videos, 27 full transcripts, 8 topic pages,<br>
-and 4 curated research references,<br>
-distilled into a 916-node knowledge graph, 10 concept communities, and a complete teaching voice DNA —<br>
-**and then calibrated against a real interview with the teacher himself.**
+The December 15, 2026 snapshot indexes 482 public videos, with 45 cached Chinese transcripts and 85,069 timestamped segments.<br>
+The other 437 videos are searchable by metadata. [Check coverage](wiki/coverage.md)
+
+[Spring 2026 lecture guide](wiki/ml-2026.md) · [Recent research](references/work.md#近期研究選讀) · [Interview calibration](references/interview-calibration.md)
 
 [See It In Action](#see-it-in-action) · [How This Skill Grew Up](#how-this-skill-grew-up) · [Install](#install) · [Knowledge Graph](#knowledge-graph) · [What Was Distilled](#what-was-distilled) · [Fork Maintenance](FORK.md)
 
@@ -43,13 +47,13 @@ The obvious first version of "an AI that teaches like a certain professor" is: f
 
 But that approach has a limit you don't see at first: **transcripts are survivorship bias.** They only keep what was said on camera. *Why* he preps a lecture a certain way, which jokes he tried and threw away, what he deliberately won't say — none of that is in the subtitles. So what do we do?
 
-The story has three steps, each fixing the previous version's limit:
+The story has four steps so far, each fixing the previous version's limit:
 
-**Step 1 — Mine the voice deeper, with Fable 5.** We used **Fable 5** (`claude-fable-5`) to run a frequency pass over the 27 transcripts and surface signature verbal habits the skill had missed: `比如說` ("for example") appears 609 times — 14× more than the textbook variant — plus `假設` (518), `而已` (160), `就結束了` (36), and the legendary 「硬 train 一發」. Counted, not guessed.
+**Step 1 — Study the language of the lectures.** In the original 27 transcripts, `比如說` (“for example”) occurred 609 times, about 14 times as often as `舉例來說`. In the expanded sample of 45 transcripts, the counts are 931 and 81, a ratio of about 11.5 to 1. These [counts](wiki/teaching-style.md) describe the sample. They do not set a quota for answers.
 
-**Step 2 — Generate the interview script, with Fable 5.** No amount of transcript mining fills the *negative space*. So we used **Fable 5** to run a multi-agent workflow that mined genuine stylistic forks from SKILL.md, the transcripts, and the golden/negative examples, then auto-generated an interview protocol — quote-reaction questions, reverse-generation questions, and 10 transcript-grounded A/B comparison questions. The script lives in [`references/interview-protocol.md`](references/interview-protocol.md).
+**Step 2 — Generate the interview script.** No amount of transcript mining fills the *negative space*. An earlier multi-agent workflow mined genuine stylistic forks from SKILL.md, the transcripts, and the golden/negative examples, then auto-generated an interview protocol — quote-reaction questions, reverse-generation questions, and 10 transcript-grounded A/B comparison questions. The script lives in [`references/interview-protocol.md`](references/interview-protocol.md).
 
-**Step 3 — Actually interview him, and let his answers outrank everything.** We took the script and interviewed the teacher himself. His answers became the highest-authority layer of the skill (the *First-Person Calibration* block in `SKILL.md`): **wherever a transcript-derived guess conflicts with what he actually said, the man wins.**
+**Step 3 — Interview him and calibrate the style assumptions.** We took the script and interviewed the teacher himself. The answers are preserved in [interview calibration](references/interview-calibration.md). **For portrayal choices, the interview takes precedence over transcript-derived guesses.** The user's requested language, format, and depth still govern the answer; technical conclusions depend on evidence.
 
 What calibration taught the skill:
 
@@ -60,6 +64,8 @@ What calibration taught the skill:
 | Converting a number to "one workday" is concrete enough | Not enough — it has to make you *feel* how scarce and costly that expert's time is |
 | Three rules for the AI? We guessed a set | His own: ① content must have a **narrative thread**, not a laundry list ② every lesson needs a **punchline** as its memorable core ③ teach a method by guiding the student through **how it was invented** |
 
+**Step 4 — Hear him explain how he explains.** In November 2026 we added the slides and a transcript of his English talk at the New In ML workshop, *Tips for Academic Talks*. He uses his own record (a Circuits course he barely knew went well; the ML course he knew cold got "difficult to understand") to arrive at one principle: **put yourself in your audience's shoes**. In his words: master this principle and the tips hardly matter; miss it and following every tip can still fail. Distilled in [presentation principles](references/presentation-principles.md); the teaching core, figure-reading guidance, and review step in SKILL.md follow it.
+
 > In one sentence: this skill isn't "reverse-engineer a teacher."
 > It's "reverse-engineer him, then go back and check your answers against the real one."
 > And this very README is written by his rule #3.
@@ -68,7 +74,7 @@ What calibration taught the skill:
 
 ## Hall of Quotes — Greatest Hits from the Transcripts
 
-> These aren't made up. They're actually from the transcripts.
+> English renderings of selected Chinese lecture excerpts. These illustrate teaching style; they are not English quotations or current product evaluations.
 
 | Quote | Teaching Principle |
 |-------|-------------------|
@@ -87,61 +93,66 @@ What calibration taught the skill:
 
 ## See It In Action
 
+These AI-written examples illustrate the teaching approach. Follow the links to check the original lectures.
+
+### Q: I edited SKILL.md. Did the model learn?
+
+Suppose you ask an AI to make a teaching video. The text is too small, so you ask for bigger letters. It fixes the video. Will it remember tomorrow?
+
+If you write the preference into `SKILL.md`, the assistant can check its notes next time. It can improve even with frozen weights. To measure how much the note helps, keep the model fixed and try several new tasks with and without the instruction. Compare how often the result meets your requirement.
+
+The video example comes from [Harness Engineering at 01:08:45](https://www.youtube.com/watch?v=R6fZR_9kmIw&t=4125s). [Self-Improving AI, Part 1 at 00:09:30](https://www.youtube.com/watch?v=s06mSAGN4gM&t=570s) explains parameter updates. The proposed comparison is a teaching extension.
+
 ### Q: What is Attention?
 
 ```
-Hung-Yi Lee ❯ Alright, let's talk about attention today.
+Teaching example ❯ Alright, let's talk about attention today.
 
                You might be thinking, "attention is just... paying attention, right?"
                Sure, but in deep learning, it means something more precise.
 
                Black box first. You have a sequence coming in,
                and each position produces an output.
-               The key thing: each output doesn't just look at its own position —
-               it "looks at" every other position in the sequence.
+               Each position can use information from other visible positions.
+               In causal language modeling, it cannot peek at future tokens.
 
                How does it decide where to look? That's what attention does.
 
-               The mechanism is simple. Each position computes query, key, value.
-               Query and Key do a dot product → you get a score.
-               High score = "I should pay more attention to you."
-               Then weight the Values by those scores. That's your output.
+               In scaled dot-product attention, each position produces a query,
+               a key and a value. Take the dot product of the query with each key
+               and divide by the square root of the key dimension.
+               Mask out hidden positions and apply softmax. The weighted sum of
+               the values gives the output of this head.
 
-               One sentence: attention lets the model learn where to look, by itself.
-
-               → Transcript source: Lecture 3, GenAI & ML Intro 2025
-               → Graph path: self-attention → 語言模型 → Transformer → RoPE
+               In short, attention lets the model learn where to look.
 ```
+
+See Lecture 3 on [queries and keys](https://www.youtube.com/watch?v=8iFvM7WUUs8&t=3634s) and [weighting the values](https://www.youtube.com/watch?v=8iFvM7WUUs8&t=4072s).
 
 ### Q: Why can DeepSeek-R1 "think"?
 
 ```
-Hung-Yi Lee ❯ Great question. Let me give you the intuition first.
+Teaching example ❯ Great question. Let me give you the intuition first.
 
                Have you ever seen an exam question where your brain
                immediately jumps to an answer, but you know it might be wrong?
                So you start thinking: "Wait, if that's the case, then..."
                That "wait" process — that's reasoning.
 
-               DeepSeek-R1 does exactly this:
-               it makes the model "argue with itself" before answering.
-
-               How? Reinforcement Learning.
-               But not just any RL.
-               It lets the model generate a "thinking process,"
-               then rewards it based on whether the final answer was correct.
-
-               So what the model learns isn't "what the answer is" —
-               it learns "how to think so the answer comes out right."
-
-               → Transcript source: Lecture 7, DeepSeek-R1 Reasoning
-               → Graph community: ML Fundamentals (396 nodes)
+               Take DeepSeek-R1-Zero. The model tries a solution.
+               Reinforcement learning uses rewards for the final answer
+               and its format to adjust the model.
+               Even without step-by-step demonstrations, the model can
+               discover strategies that get the right answer more often.
+               But does a correct answer guarantee every step was sound?
 ```
+
+See [Lecture 7 on DeepSeek-R1, 00:55:19–00:57:55](https://www.youtube.com/watch?v=bJFtcwLSNxI&t=3319s).
 
 ### Q: How is this different from ChatGPT wearing a mask?
 
 ```
-Hung-Yi Lee ❯ Very different. Let me explain.
+Teaching example ❯ Very different. Let me explain.
 
                A typical persona prompt just tells the LLM:
                "You are now so-and-so, please answer in their style."
@@ -149,12 +160,12 @@ Hung-Yi Lee ❯ Very different. Let me explain.
 
                This skill is different in three ways:
 
-               1. Real transcripts. Every answer can be traced back to
-                  which lecture, which minute the teacher said something similar.
+               1. Cached transcripts. When evidence exists, cite the lecture
+                  and timestamp. When it does not, say so.
 
-               2. Knowledge graph. 916 concept nodes, 3,664 edges.
-                  Instead of the LLM guessing relationships between concepts,
-                  they're actually extracted from the course corpus.
+               2. A graph connects concepts, videos, topics and series.
+                  Some edges represent co-occurrence. Check the source
+                  before drawing a conclusion.
 
                3. Teaching structure. It's not just "speak in a certain tone" —
                   it's "intuition first → black box → open the box → pitfalls."
@@ -164,11 +175,13 @@ Hung-Yi Lee ❯ Very different. Let me explain.
                This skill installs a teacher's thinking process into the system.
 ```
 
-> Full conversation examples in the [`references/examples/`](references/examples/) directory.
+> More generated style examples in the [`references/examples/`](references/examples/) directory.
 
 ---
 
 ## Install
+
+The local CLI requires Python 3.11+. Reading the markdown needs no packages.
 
 ### Windows 11 Native 1-Click Dev Gate (Recommended)
 
@@ -183,10 +196,12 @@ pwsh -NoProfile -File tools\bootstrap_dev.ps1 -All
 ```bash
 git clone https://github.com/voidful/hung-yi-lee-skill.git
 cd hung-yi-lee-skill
-pip install -r requirements.txt
+python3 -m venv .venv
+source .venv/bin/activate
+python3 -m pip install -r requirements.txt
 ```
 
-Place in a directory your AI coding assistant can read, and point it to `SKILL.md` to activate.
+Point a file-capable AI assistant to [SKILL.md](SKILL.md). When using it from another project, provide the full checkout path and retain `wiki/`, `raw/`, `references/`, and `scripts/`; copying the entrypoint alone loses the evidence and tools.
 
 ```
 > Explain transformer in Hung-Yi Lee style
@@ -196,49 +211,45 @@ Place in a directory your AI coding assistant can read, and point it to `SKILL.m
 
 ---
 
+## Model Setup
+
+For research and cross-checking sources, the examples use **GPT-6.3 Astra** (`gpt-6.3-astra`). Choose an available model in the host tool. The local CLI does not switch models or call an LLM API.
+
+```text
+Read /your/path/hung-yi-lee-skill/SKILL.md.
+Explain KV cache to someone who knows attention, in three paragraphs.
+Use lecture evidence, cite the passages you read, and mark extensions as inference.
+```
+
+The [model setup notes](references/gpt6.md) cover audio and video evidence, reasoning effort, and migration from earlier configurations. They follow [OpenAI’s GPT-6.3 guide](https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6.3-astra). Earlier work retains its original attribution in the [maintenance log](wiki/log.md). This update included no new interview or model-quality comparison.
+
+---
+
 ## Knowledge Graph
 
-> *"Not guessed via embedding similarity. Actually extracted from transcripts."*
-
-Not just transcript search. This skill includes a knowledge graph extracted from the course corpus.
+The December 15, 2026 rebuild separates Chinese concepts that previously shared the same identifier. The counts reflect both this correction and the expanded corpus. See the [full graph report](wiki/graph/GRAPH_REPORT.md).
 
 ### Graph Stats
 
 | Metric | Value |
 |--------|-------|
-| Nodes | 916 |
-| Edges | 3,664 |
-| Communities | 10 |
-| EXTRACTED edges | 1,621 |
-| INFERRED edges | 2,043 |
+| Nodes | 980 |
+| Edges | 4,885 |
+| Communities | 9 |
+| EXTRACTED edges | 2,021 |
+| INFERRED edges | 2,864 |
+| AMBIGUOUS edges | 0 |
 
-### God Nodes — The crossroads of the entire curriculum
+`EXTRACTED` includes mentions and membership. `INFERRED` includes co-occurrence. Verify a claim in the underlying source before attributing it to the lecturer.
 
-> *"Think of these as highway interchanges. Every concept, sooner or later, passes through here."*
+### From concept to passage
 
-| Concept | Type | Degree |
-|---------|------|--------|
-| ML Fundamentals | topic | 385 |
-| 語言模型 (Language Model) | concept | 251 |
-| Standalone Talks | series | 148 |
-| Llama | concept | 101 |
-| 解剖 (Dissection) | concept | 100 |
-| Transformer | concept | 83 |
-
-### 10 Concept Communities
-
-| Community | Nodes | Core Concepts |
-|-----------|-------|---------------|
-| ML Fundamentals | 396 | regression, classification, optimization |
-| Diffusion & Generation | 116 | diffusion models, flow matching |
-| Speech & Audio | 81 | ASR, TTS, codec |
-| Evaluation | 79 | benchmarks, reward models |
-| Agents | 72 | AI Agent, context engineering |
-| Model Editing | 33 | model merging, task vectors |
+A query for `Self-Improving` also searches for 自我成長 and finds both lectures. 語音辨識 (speech recognition) and 語音合成 (speech synthesis) start from distinct concepts. Follow the timestamps in the transcript results to check the context.
 
 ```bash
 # Navigate by graph structure
-python3 scripts/hungyi_kb.py graph query "attention mechanism"
+python3 scripts/hungyi_kb.py graph query "Self-Improving"
+python3 scripts/hungyi_kb.py search "自我成長" --limit 2
 python3 scripts/hungyi_kb.py graph query "語音模型"
 
 # Open interactive visualization
@@ -253,7 +264,7 @@ open wiki/graph/graph.html
 
 ### Teaching Flow DNA (Phase 0–7)
 
-Induced from 79 videos and 68.4 hours of transcript analysis. An 8-phase teaching engine:
+An optional planning framework drawn from the cached corpus. Use the phases that serve the requested lesson; short answers can skip them. The full workflow and eight techniques live in [teaching patterns](references/teaching-patterns.md):
 
 | Phase | Name | How the teacher does it |
 |-------|------|------------------------|
@@ -270,13 +281,13 @@ Induced from 79 videos and 68.4 hours of transcript analysis. An 8-phase teachin
 
 | Technique | Purpose | Trigger |
 |-----------|---------|---------|
-| Intuition-Then-Formalize | Lower cognitive load | Before any new term |
-| Strategic Simplification | Isolate core concept | When parameters ≥ 2 |
+| Intuition-Then-Formalize | Lower cognitive load | When a new term needs grounding |
+| Strategic Simplification | Isolate core concept | When interacting variables obscure the concept |
 | Progressive Complexity Spiral | Evolve from simplest to full version | Multi-layer topics |
 | Three-Step Framework | Build mental scaffolding | Multi-stage processes |
 | Safety-Net Derivation | Prevent math phobia | Before proofs |
 | Misconception Breaker | Create cognitive conflict | Commonly confused concepts |
-| Pop Culture Analogy | Lower barrier with known references | After 3+ min of pure tech |
+| Pop Culture Analogy | Lower barrier with known references | When a shared analogy clarifies an abstraction |
 | Formal Naming Ceremony | Create memory anchors | After intuitive explanation |
 
 ### Voice Markers
@@ -306,10 +317,12 @@ Induced from 79 videos and 68.4 hours of transcript analysis. An 8-phase teachin
 
 ### Course Corpus
 
-- 478 YouTube video metadata entries
-- 27 full transcripts (growing)
+- 482 public videos and 45 cached Chinese transcripts (44 tagged `zh-TW`, 1 tagged `zh`)
+- [Four spring 2026 lectures](wiki/ml-2026.md) with video timestamps and slide references
+- [Recent research](references/work.md#近期研究選讀) on AdaSearch, Model Interruption Bench, IRIS-Embed and Crossfeed, including versions and evaluation limits
+- 1 English talk, *Tips for Academic Talks*: slide text and ASR transcript under `raw/references/`
 - 8 topic pages (ML, LLM, Speech, Diffusion, Agents...)
-- 203 series pages
+- 205 series pages
 
 ### Curated References
 
@@ -319,6 +332,10 @@ Induced from 79 videos and 68.4 hours of transcript analysis. An 8-phase teachin
 | `references/spirit.md` | Deep pedagogical philosophy & values |
 | `references/work.md` | Technical scope & research domains |
 | `references/sources.md` | Source provenance list |
+| `references/interview-calibration.md` | Recorded interview findings and portrayal calibration |
+| `references/teaching-patterns.md` | Optional lesson, derivation, and report-analysis patterns |
+| `references/gpt6.md` | GPT-6.3 Astra setup and migration boundaries |
+| `references/presentation-principles.md` | First-person presentation principles from *Tips for Academic Talks*, mapped to written answers |
 
 ---
 
@@ -326,7 +343,7 @@ Induced from 79 videos and 68.4 hours of transcript analysis. An 8-phase teachin
 
 ```
 hung-yi-lee-skill/
-├── SKILL.md                              # Skill entry point (597 lines of teaching DNA)
+├── SKILL.md                              # Concise entrypoint and reference routing
 ├── AGENTS.md                             # Wiki maintenance schema
 ├── scripts/
 │   ├── hungyi_kb.py                      # CLI tool (search/compile/graph)
@@ -335,6 +352,7 @@ hung-yi-lee-skill/
 │   ├── channel_videos.json               # Channel metadata
 │   ├── transcript_index.json             # Transcript index
 │   └── transcripts/*.md                  # Cached transcripts
+├── raw/references/                       # talk slide text, transcript, and source-access records
 ├── wiki/
 │   ├── index.md                          # Knowledge base entry
 │   ├── topic-map.md                      # Topic map
@@ -377,18 +395,15 @@ python3 scripts/hungyi_kb.py lint
 
 ---
 
-## Why This Is Better Than Static RAG
+## How The Retrieval Layers Work Together
 
-> *"The Parrot model does literally nothing, and it beat state-of-the-art on benchmarks. So when you search by embedding similarity — are you sure you're finding what you actually need?"*
-
-| | Static RAG | This Skill |
+| Component | Purpose | Limitation |
 |---|---|---|
-| Knowledge structure | Flat vector search | 916-node knowledge graph + keyword index |
-| Concept relations | Guessed via embedding similarity | Real relationships extracted from corpus |
-| Cross-topic discovery | Nearly impossible | Surprising Connections surface automatically |
-| Teaching roadmap | None | God Nodes + community structure |
-| Persistence | Starts fresh each time | Wiki + graph persist, queries archived |
-| Traceability | Unknown sources | Every edge labeled EXTRACTED / INFERRED |
+| Transcript search | Find citable passages and timestamps | Limited to cached subtitles and the available search terms |
+| Knowledge graph | Explore candidate concepts, lectures, and communities | Co-occurrence and paths need source verification |
+| Markdown wiki | Retain summaries, cross-references, and useful query briefs | Generated pages need maintenance; inference is not transcript evidence |
+
+This project provides no controlled comparison against other RAG systems and does not claim universal superiority over vector search.
 
 ---
 

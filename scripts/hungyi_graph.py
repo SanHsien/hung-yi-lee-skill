@@ -65,7 +65,7 @@ CONCEPT_PATTERNS: list[tuple[str, re.Pattern]] = [
         r"Transformer|SUPERB|SoundStream|EnCodec|DAC|SpeechTokenizer|"
         r"Moshi|VoiceCraft|SwinTransformer|ViT|DALL-?E|Diffusion|"
         r"FlashAttention|RoPE|LoRA|DPO|RLHF|SFT|PPO|GRPO|"
-        r"GAN|VAE|Flow|Codec|Tokenizer)\b",
+        r"GAN|VAE|Flow|Codec|Tokenizer|Harness)\b",
         re.IGNORECASE,
     )),
     ("zh_concept", re.compile(
@@ -74,7 +74,7 @@ CONCEPT_PATTERNS: list[tuple[str, re.Pattern]] = [
         r"損失函數|梯度下降|反向傳播|過擬合|正則化|"
         r"上下文工程|機器學習|深度學習|自然語言處理|"
         r"語音辨識|語音合成|語音分離|語音轉換|"
-        r"模型編輯|模型合併|終身學習|"
+        r"模型編輯|模型合併|終身學習|自我修正|自我成長|自我反思|"
         r"推理|評估|基準測試|解剖|可解釋性)"
     )),
 ]
@@ -625,16 +625,19 @@ def suggest_questions(G: nx.Graph, partition: dict[str, int], community_labels: 
 # ---------------------------------------------------------------------------
 
 
-def query_graph(G: nx.Graph, partition: dict[str, int], query: str, budget: int = 20) -> dict:
+def query_graph(G: nx.Graph, partition: dict[str, int], query: str, budget: int = 20,
+                *, tokens: list[str] | None = None) -> dict:
     """BFS-style query: find nodes matching the query, then explore neighbors."""
     import networkx as nx
 
-    raw_tokens = [t.lower().strip() for t in re.split(r"[\s,;:()\"'`/]+", query) if t.strip()]
-    content_tokens = [t for t in raw_tokens if len(t) >= 2 and not is_stop_token(t)]
-    if not content_tokens:
-        content_tokens = [t for t in raw_tokens if len(t) >= 2]
-    expanded = expand_query_tokens(content_tokens)
-    tokens = [t for t in expanded if not is_stop_token(t)] or expanded
+    if tokens is None:
+        raw_tokens = [t.lower().strip() for t in re.split(r"[\s,;:()\"'`/]+", query) if t.strip()]
+        content_tokens = [t for t in raw_tokens if len(t) >= 2 and not is_stop_token(t)]
+        if not content_tokens:
+            content_tokens = [t for t in raw_tokens if len(t) >= 2]
+        expanded = expand_query_tokens(content_tokens)
+        tokens = [t for t in expanded if not is_stop_token(t)] or expanded
+    tokens = [t for t in tokens if len(t) >= 2]
 
     # For Chinese tokens, also generate 2-char sub-tokens for partial matching
     # e.g. "語音模型" → ["語音", "模型"] so it can match nodes mentioning either
@@ -1040,6 +1043,15 @@ def build_full_graph(
         stats["reference_docs"] += 1
         stats["files_processed"] += 1
     print(f"  References: {stats['reference_docs']}")
+
+    # Keep provenance portable when the skill moves between checkouts.
+    root = Path(__file__).resolve().parents[1]
+    for extraction in extractions:
+        for item in extraction["nodes"] + extraction["edges"]:
+            if item.get("source_file"):
+                source = Path(item["source_file"])
+                if source.is_relative_to(root):
+                    item["source_file"] = source.relative_to(root).as_posix()
 
     # 5. Build graph
     print("Building graph...")

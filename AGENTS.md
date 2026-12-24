@@ -5,7 +5,7 @@
 ## 專案定位
 
 這是 [`voidful/hung-yi-lee-skill`](https://github.com/voidful/hung-yi-lee-skill) 的 MIT License fork。
-核心價值是李宏毅老師 AI/ML 課程知識庫、教學風格 DNA、916 節點知識圖譜與 Agent Skill。
+核心價值是李宏毅老師 AI/ML 課程知識庫、教學風格 DNA、知識圖譜與 Agent Skill。
 
 `origin` 是 `SanHsien/hung-yi-lee-skill`（預設分支 `main`），`upstream` 是原作者 repo（預設分支 `main`）。
 保留上游作者、MIT License 與產品程式。本 fork 的維護差異記在 [`FORK.md`](FORK.md) 與 [`docs/DECISIONS.md`](docs/DECISIONS.md)。
@@ -102,6 +102,7 @@ pwsh -NoProfile -File tools\bootstrap_dev.ps1
 ### 2. 操作模式
 - **Ingest**：新增頻道資料或逐字稿後重新編譯 wiki。
 - **Query**：先讀 `wiki/index.md`，查詢逐字稿與主題頁面，回答以逐字稿為基礎。
+- **Search**：圖譜與逐字稿搜尋共用 `scripts/hungyi_kb.py` 的 `COURSE_TERMS`；課表與字幕用詞不同時補在那裡。動到檢索、同步或圖譜後，在裝有 networkx 的環境跑 `python -m unittest discover -s tests`。
 - **Graph**：執行 `python scripts/hungyi_kb.py graph build`，持久化至 `wiki/graph/graph.json`，使用 `graph query` 與 `graph report` 進行導航。
 
 ### 3. 回答標準
